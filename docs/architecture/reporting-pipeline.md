@@ -1,6 +1,6 @@
 # Reporting Pipeline
 
-Reports are generated in `mithridatium/report.py` and validated against `reports/report_schema.json`.
+Reports are generated in `mithridatium/report.py` and validated against `mithridatium/schemas/report_schema.json`.
 
 ## Report Flow
 
@@ -55,5 +55,5 @@ See the defense docs for defense-specific fields:
 ## Contributor Notes
 
 - Keep report fields JSON-serializable. `to_json_safe()` converts NumPy arrays and NumPy scalar types.
-- If a defense adds new required output fields, update `reports/report_schema.json` and tests.
+- If a defense adds new required output fields, update `mithridatium/schemas/report_schema.json` and tests.
 - `render_summary()` currently has explicit summaries for MMBD, STRIP, and FreeEagle, with fallback behavior for other outputs.

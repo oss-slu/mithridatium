@@ -23,7 +23,7 @@ flowchart TD
 | Model loading | `mithridatium/loader.py`, `mithridatium/loader_hf.py` | Local checkpoint loading and Hugging Face model wrapping |
 | Preprocessing | `mithridatium/utils.py` | Dataset configs, dataloaders, normalization, image sizes |
 | Defenses | `mithridatium/defenses/` | FreeEagle, STRIP, MMBD, and AEVA implementations |
-| Reporting | `mithridatium/report.py`, `reports/report_schema.json` | Report payloads, summaries, JSON schema validation |
+| Reporting | `mithridatium/report.py`, `mithridatium/schemas/report_schema.json` | Report payloads, summaries, JSON schema validation |
 | UI/service | `app.py`, `mithridatium/gradio_app.py`, `mithridatium/service.py` | Streamlit app, Gradio app, and service-oriented wrappers |
 | Tests | `tests/` | Unit and integration tests for loaders, reports, attacks, and defenses |
 

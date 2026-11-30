@@ -1,0 +1,85 @@
+name: Publish to PyPI
+
+# Runs after "Run Python Tests" finishes on a push to main. Publishes only when
+# the version in pyproject.toml is not on PyPI yet. To release, bump `version`
+# in pyproject.toml and merge to main.
+on:
+    workflow_run:
+        workflows: ["Run Python Tests"]
+        types: [completed]
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+        runs-on: ubuntu-latest
+        outputs:
+            version: ${{ steps.version.outputs.version }}
+            publish: ${{ steps.version.outputs.publish }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }} # the commit that was tested
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - name: Check whether this version is already on PyPI
+              id: version
+              run: |
+                VERSION=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+                echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+                STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/mithridatium/$VERSION/json")
+                case "$STATUS" in
+                  200) echo "version $VERSION already published, skipping"; echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+                  404) echo "version $VERSION not on PyPI, publishing"; echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+                  *)   echo "PyPI returned HTTP $STATUS for $VERSION"; exit 1 ;;
+                esac
+            - name: Build sdist and wheel
+              if: steps.version.outputs.publish == 'true'
+              run: |
+                pip install build twine
+                python -m build
+                twine check dist/*
+            - name: Smoke-test the wheel in a clean venv
+              if: steps.version.outputs.publish == 'true'
+              run: |
+                python -m venv /tmp/clean
+                /tmp/clean/bin/pip install --only-binary :all: torch torchvision --index-url https://download.pytorch.org/whl/cpu
+                /tmp/clean/bin/pip install dist/*.whl
+                cd /tmp  # so the repo checkout can't shadow the installed package
+                /tmp/clean/bin/mithridatium --version
+                /tmp/clean/bin/mithridatium defenses
+                /tmp/clean/bin/python -c "from mithridatium.report import _schema_path; assert _schema_path().is_file()"
+            - uses: actions/upload-artifact@v4
+              if: steps.version.outputs.publish == 'true'
+              with:
+                  name: dist
+                  path: dist/
+                  if-no-files-found: error
+
+    publish:
+        needs: build
+        if: needs.build.outputs.publish == 'true'
+        runs-on: ubuntu-latest
+        environment: pypi
+        permissions:
+            id-token: write # Trusted Publishing (OIDC), no stored API token
+            contents: write # push the release tag
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  name: dist
+                  path: dist/
+            - uses: pypa/gh-action-pypi-publish@release/v1
+            - uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.workflow_run.head_sha }}
+                  path: repo
+            - name: Tag the release
+              working-directory: repo
+              run: |
+                git tag "v${{ needs.build.outputs.version }}"
+                git push origin "v${{ needs.build.outputs.version }}"

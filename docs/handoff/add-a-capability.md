@@ -13,7 +13,7 @@ Most of these lists are kept by hand, so a missed file usually doesn't fail loud
 | CLI dispatch | the `if d == ...` chain in `audit()` in `mithridatium/cli.py`, plus the import at the top of the file |
 | CLI flags | prefix every defense-specific option with `--<name>-` (for example `--strip-mad-scale`) |
 | Model compatibility | `ensure_defense_compatibility` in `mithridatium/loader.py`. Add your defense to the logits-only set, or add a branch that raises `ValueError` when the model lacks what you need (feature module, gradients, and so on). If you skip this step, every run fails with `Unsupported defense`. |
-| Report schema | `reports/report_schema.json`. Add an `if`/`then` block under `allOf` keyed on `"defense": {"const": "<name>"}` that describes your `results` shape. |
+| Report schema | `mithridatium/schemas/report_schema.json`. Add an `if`/`then` block under `allOf` keyed on `"defense": {"const": "<name>"}` that describes your `results` shape. |
 | Terminal summary | an `if defense == "<name>"` block in `render_summary` in `mithridatium/report.py` |
 | Other registries | `DEFENSES` in `mithridatium/service.py` (feeds the Gradio UI) and `DEFENSES` in `app.py` (Streamlit) |
 | MCP tool | a `run_<name>` tool in `mithridatium/mcp/audit_mcp.py` |
