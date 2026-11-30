@@ -14,21 +14,32 @@ permissions:
 
 jobs:
     build:
-        if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+        # Only pushes to main in this repo, never fork PRs.
+        if: >-
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'push' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
         runs-on: ubuntu-latest
         outputs:
             version: ${{ steps.version.outputs.version }}
             publish: ${{ steps.version.outputs.publish }}
         steps:
+            # Checks out main itself, never a ref taken from the triggering run.
             - uses: actions/checkout@v4
-              with:
-                  ref: ${{ github.event.workflow_run.head_sha }} # the commit that was tested
             - uses: actions/setup-python@v5
               with:
                   python-version: "3.11"
             - name: Check whether this version is already on PyPI
               id: version
+              env:
+                  TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
               run: |
+                # If main moved past the tested commit, the newer commit's own run publishes.
+                if [ "$(git rev-parse HEAD)" != "$TESTED_SHA" ]; then
+                  echo "main moved past tested commit $TESTED_SHA, skipping"
+                  echo "publish=false" >> "$GITHUB_OUTPUT"
+                  exit 0
+                fi
                 VERSION=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
                 echo "version=$VERSION" >> "$GITHUB_OUTPUT"
                 STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/mithridatium/$VERSION/json")
@@ -40,7 +51,7 @@ jobs:
             - name: Build sdist and wheel
               if: steps.version.outputs.publish == 'true'
               run: |
-                pip install build twine
+                pip install --only-binary :all: build==1.6.1 twine==7.0.0
                 python -m build
                 twine check dist/*
             - name: Smoke-test the wheel in a clean venv
@@ -73,13 +84,12 @@ jobs:
               with:
                   name: dist
                   path: dist/
-            - uses: pypa/gh-action-pypi-publish@release/v1
-            - uses: actions/checkout@v4
-              with:
-                  ref: ${{ github.event.workflow_run.head_sha }}
-                  path: repo
+            - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+            # Tag through the API so this job never checks out code.
             - name: Tag the release
-              working-directory: repo
+              env:
+                  GH_TOKEN: ${{ github.token }}
               run: |
-                git tag "v${{ needs.build.outputs.version }}"
-                git push origin "v${{ needs.build.outputs.version }}"
+                gh api "repos/${{ github.repository }}/git/refs" \
+                  -f ref="refs/tags/v${{ needs.build.outputs.version }}" \
+                  -f sha="${{ github.sha }}"
