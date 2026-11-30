@@ -26,7 +26,6 @@ pip-wheel-metadata/
 data/
 models/
 /reports/*
-!/reports/report_schema.json
 /*_report.json
 /report_*.json
 /test_report.json

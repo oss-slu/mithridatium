@@ -99,4 +99,6 @@ mithridatium audit --help
 mithridatium agent --help
 ```
 
+> **Upgrading from 0.1.x:** the model-level checks (MMBD, STRIP, AEVA, FreeEagle) moved from `mithridatium detect` to `mithridatium audit`. `detect` now runs the input-level methods (SCALE-UP, TED, TED++, IBD-PSC).
+
 Defense-specific options are documented in [`docs/defenses/`](docs/defenses/overview.md). Keeping the full CLI help in the command output avoids stale duplicated option lists in this README.

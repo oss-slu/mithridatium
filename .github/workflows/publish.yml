@@ -1,0 +1,95 @@
+name: Publish to PyPI
+
+# Runs after "Run Python Tests" finishes on a push to main. Publishes only when
+# the version in pyproject.toml is not on PyPI yet. To release, bump `version`
+# in pyproject.toml and merge to main.
+on:
+    workflow_run:
+        workflows: ["Run Python Tests"]
+        types: [completed]
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        # Only pushes to main in this repo, never fork PRs.
+        if: >-
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'push' &&
+            github.event.workflow_run.head_repository.full_name == github.repository
+        runs-on: ubuntu-latest
+        outputs:
+            version: ${{ steps.version.outputs.version }}
+            publish: ${{ steps.version.outputs.publish }}
+        steps:
+            # Checks out main itself, never a ref taken from the triggering run.
+            - uses: actions/checkout@v4
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - name: Check whether this version is already on PyPI
+              id: version
+              env:
+                  TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+              run: |
+                # If main moved past the tested commit, the newer commit's own run publishes.
+                if [ "$(git rev-parse HEAD)" != "$TESTED_SHA" ]; then
+                  echo "main moved past tested commit $TESTED_SHA, skipping"
+                  echo "publish=false" >> "$GITHUB_OUTPUT"
+                  exit 0
+                fi
+                VERSION=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+                echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+                STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/mithridatium/$VERSION/json")
+                case "$STATUS" in
+                  200) echo "version $VERSION already published, skipping"; echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+                  404) echo "version $VERSION not on PyPI, publishing"; echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+                  *)   echo "PyPI returned HTTP $STATUS for $VERSION"; exit 1 ;;
+                esac
+            - name: Build sdist and wheel
+              if: steps.version.outputs.publish == 'true'
+              run: |
+                pip install --only-binary :all: build==1.6.1 twine==7.0.0
+                python -m build
+                twine check dist/*
+            - name: Smoke-test the wheel in a clean venv
+              if: steps.version.outputs.publish == 'true'
+              run: |
+                python -m venv /tmp/clean
+                /tmp/clean/bin/pip install --only-binary :all: torch torchvision --index-url https://download.pytorch.org/whl/cpu
+                /tmp/clean/bin/pip install dist/*.whl
+                cd /tmp  # so the repo checkout can't shadow the installed package
+                /tmp/clean/bin/mithridatium --version
+                /tmp/clean/bin/mithridatium defenses
+                /tmp/clean/bin/python -c "from mithridatium.report import _schema_path; assert _schema_path().is_file()"
+            - uses: actions/upload-artifact@v4
+              if: steps.version.outputs.publish == 'true'
+              with:
+                  name: dist
+                  path: dist/
+                  if-no-files-found: error
+
+    publish:
+        needs: build
+        if: needs.build.outputs.publish == 'true'
+        runs-on: ubuntu-latest
+        environment: pypi
+        permissions:
+            id-token: write # Trusted Publishing (OIDC), no stored API token
+            contents: write # push the release tag
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  name: dist
+                  path: dist/
+            - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+            # Tag through the API so this job never checks out code.
+            - name: Tag the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                gh api "repos/${{ github.repository }}/git/refs" \
+                  -f ref="refs/tags/v${{ needs.build.outputs.version }}" \
+                  -f sha="${{ github.sha }}"

@@ -200,7 +200,7 @@ def to_json_safe(obj):
     return obj
 
 def _schema_path() -> Path:
-    return Path(__file__).resolve().parents[1] / "reports" / "report_schema.json"
+    return Path(__file__).resolve().parent / "schemas" / "report_schema.json"
 
 def validate_report_data(data: dict, schema: str | None = None) -> None:
     """

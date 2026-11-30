@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mithridatium"
-version = "0.1.2"
+version = "0.2.0"
 requires-python = ">=3.11"
 description = "Framework for verifying integrity of pretrained AI models"
 readme = "README.md"
@@ -69,6 +69,9 @@ all = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["mithridatium*"]
+
+[tool.setuptools.package-data]
+mithridatium = ["schemas/*.json"]
 
 [project.scripts]
 mithridatium = "mithridatium.cli:app"

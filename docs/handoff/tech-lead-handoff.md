@@ -48,7 +48,7 @@ See [architecture overview](../architecture/overview.md) for diagrams.
 | `mithridatium/defenses/mmbd.py`      | MMBD implementation                                    |
 | `mithridatium/defenses/aeva.py`      | AEVA implementation and caching                        |
 | `mithridatium/report.py`             | Report builder, summary renderer, JSON-safe conversion |
-| `reports/report_schema.json`         | Report validation contract                             |
+| `mithridatium/schemas/report_schema.json` | Report validation contract                             |
 | `tests/`                             | Regression and contract tests                          |
 | `docs/`                              | Reorganized project documentation                      |
 
@@ -61,6 +61,17 @@ mithridatium defenses
 mithridatium audit --model models/resnet18_poison.pth --data cifar10 --defense mmbd --out reports/mmbd.json --force
 mithridatium audit --provider huggingface --hf-model-id microsoft/resnet-50 --data cifar10_for_imagenet --defense strip --out reports/hf_strip.json --force
 ```
+
+## Releasing to PyPI
+
+To cut a release, bump `version` in `pyproject.toml` and merge that PR to `main`.
+
+After "Run Python Tests" passes on `main`, [`publish.yml`](../../.github/workflows/publish.yml) builds the package and installs the wheel in a clean venv to check it. Then it publishes to [PyPI](https://pypi.org/project/mithridatium/) with Trusted Publishing and pushes a `vX.Y.Z` tag. If that version is already on PyPI, the workflow logs "version X already published, skipping" and does nothing. So merges that don't bump the version don't publish anything.
+
+The workflow needs two things set up outside the repo:
+
+- A Trusted Publisher on PyPI for `oss-slu/mithridatium`, workflow `publish.yml`, environment `pypi`. A PyPI owner or maintainer has to add it.
+- A `pypi` environment in the GitHub repo settings, limited to `main`.
 
 ## Recommended Next Steps
 

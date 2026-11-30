@@ -128,4 +128,4 @@ The agents remember past runs in `memory/memory.json`. What is stored and how it
 
 - Keep `DEFENSES` in `mithridatium/cli.py` aligned with defense docs.
 - When adding CLI flags, update the relevant defense page and [sample commands](../testing/sample-commands.md).
-- The CLI validates generated reports against `reports/report_schema.json`; update the schema when adding new required report fields.
+- The CLI validates generated reports against `mithridatium/schemas/report_schema.json`; update the schema when adding new required report fields.
