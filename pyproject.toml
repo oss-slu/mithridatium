@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mithridatium"
-version = "0.2.0"
+version = "0.2.1"
 requires-python = ">=3.11"
 description = "Framework for verifying integrity of pretrained AI models"
 readme = "README.md"
@@ -64,6 +64,9 @@ all = [
     "fastmcp>=3.4,<4",
     "langchain",
     "langchain-mcp-adapters==0.3.2",
+    "python-dotenv",
+    "langchain-openai",
+    "langmem",
 ]
 
 [tool.setuptools.packages.find]
