@@ -416,9 +416,6 @@ def ted(
                                 layer_test_region_individual=topological_representation,
                                 num_classes=num_classes
                         )
-                        topo_rep_array = np.array(topological_representation[layer][label])
-                        #print(f"Topological Representation Label [{label}] & layer [{layer}]: {topo_rep_array}")
-                        #print(f"Mean: {np.mean(topo_rep_array)}\n")
 
 
 
@@ -434,9 +431,6 @@ def ted(
                         layer=layer_,
                         layer_test_region_individual=topological_representation
                 )
-                topo_rep_array_vt = np.array(topological_representation[layer_][SUSPECT])
-                print(f"Topological Representation Label [{SUSPECT}] & layer [{layer_}]: {topo_rep_array_vt}")
-                print(f"Mean: {np.mean(topo_rep_array_vt)}\n")
 
 
 
