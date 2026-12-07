@@ -45,7 +45,7 @@ Currently supported:
 | `--lmr-prune-ratio` | LMR: fraction of most-moved columns to prune (optional; default `0.10`). |
 | `--lmr-repair-steps` | LMR: optimization steps for Phase 1 (optional; default `20`). |
 | `--lmr-fine-tune-steps` | LMR: fine-tuning steps after pruning (optional; default `10`). |
-| `--clp-threshold-mult` | CLP: finite, nonnegative pruning threshold multiplier (default `3.0`). |
+| `--clp-threshold-mult` | CLP: finite, nonnegative pruning threshold multiplier (default `4.0`). |
 | `--anp-eps` | ANP: perturbation bound ε (finite, nonnegative; default `0.4`). |
 | `--anp-alpha` | ANP: weight on clean vs. perturbed loss (between `0` and `1`; default `0.2`). |
 | `--anp-steps` | ANP: noise optimization steps per batch (positive integer; default `1`, as in upstream ANP). |
