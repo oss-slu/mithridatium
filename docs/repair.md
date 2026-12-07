@@ -185,7 +185,7 @@ For each supported convolution/BatchNorm pair, the threshold is:
 
 `mean(channel_scores) + u * std(channel_scores)`
 
-The `--clp-threshold-mult` option controls `u` (default: `3.0`). A higher
+The `--clp-threshold-mult` option controls `u` (default: `4.0`, chosen in the sweep under Tuned defaults below). A higher
 multiplier generally prunes fewer channels.
 
 ### Run CLP
@@ -194,7 +194,7 @@ multiplier generally prunes fewer channels.
 mithridatium repair \
   --model models/resnet18_poison.pth \
   --method clp \
-  --clp-threshold-mult 3.0 \
+  --clp-threshold-mult 4.0 \
   --out models/resnet18_clp.pth \
   --report reports/repair_clp.json
 ```

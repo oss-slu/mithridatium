@@ -47,8 +47,7 @@ The current system does not combine all defenses in one command. Users choose on
 - FreeEagle is white-box and currently ResNet-family only.
 - STRIP and AEVA need representative input data.
 - Dataset mismatch can change the behavior of data-dependent defenses.
-- A hosted Streamlit demo is available at `https://huggingface.co/spaces/williamphoenix/Mithridatium`.
-- The local Streamlit entry point is `app.py`; the CLI also exposes a Gradio UI through `mithridatium ui`.
+- The Streamlit app (`app.py`), the Gradio UI (`mithridatium ui`), and the hosted Hugging Face Space are not supported in this release; use the CLI. See [known issues](../handoff/known-issues.md#web-uis-and-hosted-demo).
 
 ## Related Docs
 

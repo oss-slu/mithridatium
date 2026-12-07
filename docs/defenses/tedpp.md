@@ -184,7 +184,8 @@ Treat output as a research signal, not proof, and uncalibrated.
   model scored about 0.49, as it should.
 - **The batch `verdict` is uncalibrated.** It says "likely backdoored" when more
   than `--ted-contamination` of the inputs are flagged, which with `0.01` happens
-  on clean models too. Read `per_sample`, not `verdict`.
+  on clean models too. Read `per_sample`, not `verdict`. A fix is tracked in
+  [#222](https://github.com/oss-slu/mithridatium/issues/222).
 - **Results vary between runs.** The reference images are chosen at random, and
   the CLI has no seed flag. Two runs on the clean model flagged 5.5% and 16.4% of
   clean images.

@@ -12,6 +12,7 @@
 
 - Use **`audit`** when you want a defense-style verdict on whether the **model** looks backdoored (spectral / activation / runtime probes).
 - Use **`detect`** when you want **per-input** signals (poisoned or triggered samples in a batch or dataset slice).
+- `detect` scores images from the dataset's clean test split; it has no option to add a trigger. On a backdoored model these inputs are still clean, so "likely clean" means *these inputs* look clean, not that the model is clean. Use `audit` for a verdict on the model.
 - Methods and rationale for detect are summarized in [Research: inference-time detection](research/detection-additions.md).
 
 Four methods: [SCALE-UP](defenses/scaleup.md) (`--method scaleup`, black-box), [TED](defenses/ted.md) (`--method ted`), [TED++](defenses/tedpp.md) (`--method ted++`) and [IBD-PSC](defenses/ibdpsc.md) (`--method ibdpsc`).
