@@ -34,6 +34,10 @@ Audit tools are registered with `@mcp.tool(run_in_thread=False)`. The CLI datalo
 
 The bundled agent also drops environment variables whose names start with `BASH_FUNC_`. Cluster shells export Lmod and Spack functions under those names, and the MCP client warns or refuses to spawn the server when those values contain unexpanded `${...}` references.
 
+## Agent Paths When Installed from PyPI
+
+When installed from PyPI, `mithridatium agent` looks for `.env`, runs the MCP server, and stores memory inside the virtual environment instead of the current directory, so a key in `./.env` is ignored, relative model paths don't resolve, and reports land in the venv. A source install run from the repo root is not affected. Until [#217](https://github.com/oss-slu/mithridatium/issues/217) is fixed: export `OPENAI_API_KEY` in the shell, use absolute model paths, and set `MITHRIDATIUM_MEMORY_PATH` or pass `--no-memory`.
+
 ## Web UIs and Hosted Demo
 
 The Streamlit app (`app.py`), the Gradio UI (`mithridatium ui`), and the hosted Hugging Face Space are not supported in this release, and may not match current CLI behavior. The Space was last updated before 0.2.0 and still uses the old command layout. The Gradio UI runs through the legacy service path below; choosing FreeEagle there runs STRIP instead, because `run_detection` has no FreeEagle branch. Use the CLI.

@@ -27,6 +27,18 @@ The project documentation has been reorganized under [`docs/`](docs/README.md).
 - The MCP server and the agents (supervisor, audit, detect, repair) are documented in [MCP server and agents](docs/architecture/mcp.md).
 - Future maintainers should read the [tech lead handoff](docs/handoff/tech-lead-handoff.md), [known issues](docs/handoff/known-issues.md), and [future work](docs/handoff/future-work.md).
 
+## Install
+
+Mithridatium is published on [PyPI](https://pypi.org/project/mithridatium/) and needs Python 3.11 or newer:
+
+```bash
+pip install mithridatium              # core CLI
+pip install "mithridatium[hf]"        # + Hugging Face model loading
+pip install "mithridatium[agent]"     # + MCP server and agents
+```
+
+The agent has a known path issue when installed from PyPI; see [known issues](docs/handoff/known-issues.md#agent-paths-when-installed-from-pypi). To work on the code, train the demo models, or run the tests, install from source as in the Quickstart below.
+
 ## Quickstart
 
 ```bash
