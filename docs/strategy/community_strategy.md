@@ -5,7 +5,7 @@
 **Version:** 1.1  
 **Last Updated:** December 7, 2026
 
-*Disclaimer: This document was written with help from an AI assistant (Claude), then reviewed and revised by me.*
+*Disclaimer: This document was drafted with help from an AI assistant (Claude), then reviewed and revised by me for this final version.*
 
 ## Executive Summary
 
