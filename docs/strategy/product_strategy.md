@@ -2,7 +2,7 @@
 
 **Project:** Mithridatium ([oss-slu/mithridatium](https://github.com/oss-slu/mithridatium))  
 **Team:** Mithridatium, Open Source with SLU  
-**Version:** 1.0 (final)  
+**Version:** 1.1  
 **Last Updated:** December 7, 2026
 
 *Disclaimer: This document was drafted with help from an AI assistant (Claude), then reviewed and revised by me for this final version.*
@@ -58,7 +58,7 @@ Our mission is to enable anyone using a pretrained image classifier to check whe
 
 Most of our evidence comes from regular contact with our client rather than one round of research up front.
 
-- **Weekly client meetings:** I met with Dr. Tourani every week, and those discussions shaped our technical approach and roadmap. He guided us to decide what type of methods we added last semester (repair & detect), and to understand how those should be deployed in a real image detection pipeline down the line.
+- **Weekly client meetings:** I met with Dr. Tourani every week, and those discussions shaped our technical approach and roadmap. He guided us to decide what type of methods we added this semester (repair & detect), and to understand how those should be deployed in a real image detection pipeline down the line.
 - **Method research:** We compared 14 detection and repair methods by data needs, license, and effort (`docs/research/`).
 - **Competitive analysis:** I reviewed the documentation of the tools below.
 - **Using the tool ourselves and Hacktoberfest:** Running every method on our own clean and poisoned models, and watching outside contributors work in the repository.
@@ -66,7 +66,7 @@ Most of our evidence comes from regular contact with our client rather than one 
 
 ### Stakeholder Alignment
 
-Our client wants a research-grade tool his lab can build on, contributors need well-scoped issues and fast reviews, the program needs a project that survives handoff, and the technical vision is a CLI. Calibration, documentation, and a single code path serve all four. For Spring 2027, I chose calibration in addition to making the tool usable in an actual image classification pipeline/scientific workflow, which Dr. Tourani agrees with.
+Our client wants a research-grade tool his lab can build on, contributors need well-scoped issues and fast reviews, the program needs a project that survives handoff, and the technical vision is a CLI. Calibration, documentation, and a single code path serve all four. For Spring 2027, I chose calibration in addition to making the tool usable in an actual image classification pipeline/scientific workflow, which Dr. Tourani agrees with. He also asked that we get the agentic system working end to end with a web interface by May 2027.
 
 ### Opportunity Solution Tree
 
@@ -149,6 +149,7 @@ For users of pretrained image classifiers who need to know whether one hides a b
 - Hugging Face revision or file hash in every report, and hedged verdict wording
 - Accepting a pipeline's own data and signals instead of only built-in datasets
 - A ready-made CI/CD step and an inference-time detection hook
+- The full agentic system working end to end, with one web interface built on the CLI
 
 Trust comes first on purpose, since a pipeline step built on uncalibrated thresholds would block good models or pass bad ones. The trade-off is that pipeline integration may slip if calibration takes longer, and I would rather ship trustworthy verdicts late than untrustworthy ones on time.
 
@@ -165,7 +166,7 @@ Trust comes first on purpose, since a pipeline step built on uncalibrated thresh
 - **Non-image models:** Our methods and expertise are all in image classification.
 - **Training-time defenses:** Our users usually don't have the training data.
 - **File scanning:** ModelScan and Hugging Face already do this well.
-- **Web UIs:** Not until the execution paths are consolidated, or they will drift again.
+- **Reviving the old web UIs:** We will build one new interface on the CLI instead, so it can't drift again.
 - **More defenses before calibration:** We can't measure what a new method adds until then.
 
 ## Technical Approach
