@@ -2,7 +2,7 @@
 
 **Project:** Mithridatium ([oss-slu/mithridatium](https://github.com/oss-slu/mithridatium))  
 **Team:** Mithridatium, Open Source with SLU  
-**Version:** 1.1
+**Version:** 1.1  
 **Last Updated:** December 7, 2026
 
 *Disclaimer: This document was written with help from an AI assistant (Claude), then reviewed and revised by me.*
