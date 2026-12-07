@@ -1,5 +1,7 @@
 # UI and Hosted Demo
 
+> **Not supported in this release:** the Streamlit app, the Gradio UI (`mithridatium ui`), and the hosted Hugging Face Space. They may be out of date with the CLI. Use the CLI. See [known issues](../handoff/known-issues.md#web-uis-and-hosted-demo).
+
 Mithridatium has command-line, Streamlit, and Gradio entry points. The CLI is still the clearest source of truth for detection behavior, but the UI paths are useful for demos and exploratory use.
 
 ## Hosted Streamlit Demo

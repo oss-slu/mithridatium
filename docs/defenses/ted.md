@@ -156,7 +156,7 @@ reports `alpha` from 1% to 5% and also a 4-sigma variant, so `0.01` is a choice.
   `torchmetrics`, installed with mithridatium.
 - The batch `verdict` is uncalibrated: with `alpha = 0.01` and 256 clean inputs,
   about half of clean runs flag more than `alpha`. Read `per_sample`, not
-  `verdict`.
+  `verdict`. A fix is tracked in [#222](https://github.com/oss-slu/mithridatium/issues/222).
 
 ## Licensing
 

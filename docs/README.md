@@ -11,7 +11,7 @@ This folder is the main documentation home for Mithridatium. It is organized for
 - [Architecture overview](architecture/overview.md): high-level project map and data flow.
 - [CLI flow](architecture/cli-flow.md): what happens when `mithridatium audit` runs.
 - [MCP server and agents](architecture/mcp.md): run the same audits as MCP tools, or from the bundled agent.
-- [UI and hosted demo](architecture/ui.md): Streamlit, Gradio, and the Hugging Face Space.
+- [UI](architecture/ui.md): Streamlit, Gradio, and the Hugging Face Space (not supported in this release).
 - [Defenses overview](defenses/overview.md): compare FreeEagle, STRIP, MMBD, and AEVA.
 - [Detect CLI](detect.md): input-level methods (`detect`) vs model-level defenses (`audit`).
 - [Testing overview](testing/overview.md): practical testing workflow.

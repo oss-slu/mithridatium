@@ -34,6 +34,10 @@ Audit tools are registered with `@mcp.tool(run_in_thread=False)`. The CLI datalo
 
 The bundled agent also drops environment variables whose names start with `BASH_FUNC_`. Cluster shells export Lmod and Spack functions under those names, and the MCP client warns or refuses to spawn the server when those values contain unexpanded `${...}` references.
 
+## Web UIs and Hosted Demo
+
+The Streamlit app (`app.py`), the Gradio UI (`mithridatium ui`), and the hosted Hugging Face Space are not supported in this release, and may not match current CLI behavior. The Space was last updated before 0.2.0 and still uses the old command layout. The Gradio UI runs through the legacy service path below; choosing FreeEagle there runs STRIP instead, because `run_detection` has no FreeEagle branch. Use the CLI.
+
 ## Legacy Service Path
 
 `mithridatium/service.py` contains a service-style detection path that is not fully aligned with the newer CLI options, especially FreeEagle and Hugging Face details. Treat `mithridatium/cli.py` as the current source of truth for command-line behavior.

@@ -17,7 +17,7 @@ Optional extras:
 
 ```bash
 pip install -e ".[hf]"      # Hugging Face model loading
-pip install -e ".[ui]"      # Streamlit and Gradio UI dependencies
+pip install -e ".[ui]"      # Streamlit and Gradio UI dependencies (not supported in this release)
 pip install -e ".[agent]"   # MCP server and Langchain dependencies
 pip install -e ".[all]"     # Development, HF, UI, demo, and MCP agent dependencies
 ```

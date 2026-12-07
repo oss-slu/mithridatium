@@ -18,20 +18,6 @@ This comes with risks:
 
 ---
 
-## Web Demo
-
-Try the hosted Streamlit demo on Hugging Face Spaces:
-
-```text
-https://huggingface.co/spaces/williamphoenix/Mithridatium
-```
-
-The repository also includes a local Streamlit app:
-
-```bash
-streamlit run app.py
-```
-
 ## Documentation
 
 The project documentation has been reorganized under [`docs/`](docs/README.md).
@@ -49,7 +35,6 @@ pip install -e ".[dev]"
 
 # Optional extras:
 # pip install -e ".[hf]"      # Hugging Face model loading
-# pip install -e ".[ui]"      # Streamlit/Gradio UI dependencies
 # pip install -e ".[agent]"   # MCP server and agents
 # pip install -e ".[all]"     # Everything for development/demo work
 
